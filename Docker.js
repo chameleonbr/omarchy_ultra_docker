@@ -1835,8 +1835,13 @@ function daemonCommand(action, rootless) {
 // Nothing here elevates. Elevation on the poll path would be a polkit dialog on
 // the plugin's schedule rather than the user's, which is the shape of malware,
 // not of a bar widget. Reads simply fail and the widget says so.
+//
+// With no socket the helper always says "sudo", which would hide the start
+// button exactly when the daemon is down. Ask about the account instead then.
 function daemonAccessCommand() {
-  return ["omarchy-sudo-docker"]
+  return ["sh", "-c",
+    '[ -S "${OMARCHY_DOCKER_SOCKET:-/var/run/docker.sock}" ] && exec omarchy-sudo-docker; ' +
+    "exec omarchy-sudo-docker --configured"]
 }
 
 // The listing failed and the socket is not ours. That is a third state: not a

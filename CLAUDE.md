@@ -538,6 +538,8 @@ you passwordless root" is applying pressure through convenience, so:
 - **`omarchy-sudo-docker` answers whether we need sudo**, never `id -nG`. It is
   the shell's own contract, and it answers for THIS session — which differs from
   the account's groups in the window between opting in and the reboot.
+  With no socket it always says "sudo", so a stopped daemon is asked about with
+  `--configured` instead; otherwise the start button hides when it is needed.
 - **`daemon.noAccess` is a third state**, distinct from a daemon that is down and
   from a machine with no containers. The old text asked "is your user in the
   'docker' group?", which on the current default is coaching someone towards
