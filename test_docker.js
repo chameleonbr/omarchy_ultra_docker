@@ -1650,7 +1650,9 @@ check("the plugin asks the shell whether it needs sudo, not the group list", () 
   // comment says everything making this choice asks there rather than testing
   // membership itself — it answers for THIS session, which differs from the
   // account's groups between opting in and the reboot that applies it.
-  assert.deepStrictEqual(daemonAccessCommand(), ["omarchy-sudo-docker"])
+  const access = daemonAccessCommand().join(" ")
+  assert.ok(access.includes("&& exec omarchy-sudo-docker;"), "a live socket asks about this session")
+  assert.ok(access.endsWith("exec omarchy-sudo-docker --configured"), "no socket asks about the account")
 
   const body = fs.readFileSync(__dirname + "/Docker.js", "utf8")
   assert.ok(!/\bid -nG\b/.test(body), "never reads the group list directly")

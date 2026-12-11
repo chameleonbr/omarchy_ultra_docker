@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **The start button vanished when the daemon was stopped.** With no socket,
+  `omarchy-sudo-docker` always answers "sudo", so a stopped daemon was reported
+  as "no access" even to someone in the `docker` group. Without a socket the
+  plugin now asks `omarchy-sudo-docker --configured`.
+
 ## 1.1.0
 
 A settings screen, a keyboard, and a plugin that works on Omarchy's current
